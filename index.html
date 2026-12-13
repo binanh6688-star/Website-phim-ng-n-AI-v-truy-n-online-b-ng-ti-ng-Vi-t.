@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vũ Trụ Kể Chuyện</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b12;color:#fff;
+ font-family:Arial,sans-serif
+}
+header{
+ padding:22px 5%;display:flex;
+ justify-content:space-between;align-items:center;
+ background:#111522;border-bottom:1px solid #292e3c;
+ position:sticky;top:0;z-index:5
+}
+.logo{font-size:21px;font-weight:bold;color:#e8b65c}
+nav a{color:#ddd;text-decoration:none;margin-left:16px;font-size:14px}
+.hero{
+ padding:65px 7%;min-height:310px;
+ background:linear-gradient(90deg,#10131f,#28243b,#10131f);
+ display:flex;flex-direction:column;justify-content:center
+}
+.hero h1{font-size:36px;margin:0 0 14px}
+.hero p{color:#c2c2cf;max-width:480px;line-height:1.6}
+.hero button,.action{
+ background:#d9a94f;color:#17120a;border:0;
+ border-radius:8px;padding:12px 20px;
+ font-weight:bold;cursor:pointer;width:max-content
+}
+.search{padding:22px 5%}
+.search input{
+ width:100%;padding:15px;border-radius:10px;
+ border:1px solid #34394a;background:#171b27;
+ color:white;font-size:16px
+}
+section{padding:15px 5% 30px}
+h2{font-size:22px;margin-bottom:18px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{
+ background:#202536;color:white;border:1px solid #34394a;
+ padding:10px 16px;border-radius:20px;cursor:pointer
+}
+.tabs button.active{background:#d9a94f;color:#17120a}
+.grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:16px
+}
+.card{
+ background:#171b27;border:1px solid #292e3c;
+ border-radius:12px;overflow:hidden;cursor:pointer;
+ transition:.2s
+}
+.card:hover{transform:translateY(-4px)}
+.poster{
+ height:175px;display:flex;align-items:center;
+ justify-content:center;font-size:48px;
+ background:linear-gradient(135deg,#33304e,#171b27)
+}
+.card-info{padding:13px}
+.card h3{font-size:16px;margin:0 0 8px}
+.card p{font-size:13px;color:#aeb3c2;margin:0 0 12px}
+.tag{font-size:11px;color:#e8b65c}
+.card button{
+ background:#292f40;color:white;border:0;
+ padding:9px;border-radius:7px;width:100%;cursor:pointer
+}
+footer{
+ text-align:center;padding:35px 15px;
+ color:#9298a8;background:#111522;margin-top:25px;
+ font-size:13px;line-height:1.8
+}
+.modal{
+ display:none;position:fixed;inset:0;background:#000d;
+ z-index:10;align-items:center;justify-content:center;padding:20px
+}
+.modal-box{
+ background:#191e2c;border:1px solid #41475a;
+ border-radius:15px;padding:24px;max-width:500px;width:100%;
+ line-height:1.7
+}
+.close{float:right;cursor:pointer;color:#e8b65c}
+@media(max-width:700px){
+ .grid{grid-template-columns:repeat(2,1fr);gap:11px}
+ .poster{height:140px}
+ .hero h1{font-size:28px}
+ nav a{margin-left:8px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✦ VŨ TRỤ KỂ CHUYỆN</div>
+ <nav>
+  <a href="#phim">Phim</a>
+  <a href="#truyen">Truyện</a>
+ </nav>
+</header>
+
+<div class="hero">
+ <h1>Mỗi câu chuyện là một thế giới.</h1>
+ <p>Khám phá những bộ phim AI ngắn, những câu chuyện cảm động và những chuyến phiêu lưu kỳ thú.</p>
+ <button onclick="document.getElementById('phim').scrollIntoView()">Khám phá ngay →</button>
+</div>
+
+<div class="search">
+ <input id="search" placeholder="🔍 Tìm phim hoặc truyện..." oninput="filterCards()">
+</div>
+
+<section id="phim">
+ <h2>🎬 Phim ngắn AI</h2>
+ <div class="tabs">
+  <button class="active" onclick="showCategory('all','phim',this)">Tất cả</button>
+  <button onclick="showCategory('action','phim',this)">Phiêu lưu</button>
+  <button onclick="showCategory('horror','phim',this)">Kinh dị</button>
+ </div>
+ <div class="grid" id="movieGrid">
+  <div class="card" data-category="action" data-search="cuoc hanh trinh cuoi cung phiêu lưu">
+   <div class="poster">🌌</div>
+   <div class="card-info">
+    <span class="tag">PHIÊU LƯU</span>
+    <h3>Cuộc hành trình cuối cùng</h3>
+    <p>Phim ngắn AI · 3 phút</p>
+    <button onclick="openContent('Cuộc hành trình cuối cùng','Đây là nơi giới thiệu phim. Hãy bổ sung video của bạn sau khi sản xuất.')">Xem phim</button>
+   </div>
+  </div>
+  <div class="card" data-category="horror" data-search="can phong bi an kinh di">
+   <div class="poster">🏚️</div>
+   <div class="card-info">
+    <span class="tag">KINH DỊ</span>
+    <h3>Căn phòng bí ẩn</h3>
+    <p>Phim ngắn AI · 2 phút</p>
+    <button onclick="openContent('Căn phòng bí ẩn','Đây là nơi giới thiệu phim. Hãy bổ sung video của bạn sau khi sản xuất.')">Xem phim</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="truyen">
+ <h2>📚 Kho truyện online</h2>
+ <div class="tabs">
+  <button class="active" onclick="showCategory('all','truyen',this)">Tất cả</button>
+  <button onclick="showCategory('love','truyen',this)">Tình cảm</button>
+  <button onclick="showCategory('fantasy','truyen',this)">Fantasy</button>
+ </div>
+ <div class="grid" id="storyGrid">
+  <div class="card" data-category="love" data-search="nguoi cha tinh cam gia dinh">
+   <div class="poster">❤️</div>
+   <div class="card-info">
+    <span class="tag">TÌNH CẢM</span>
+    <h3>Người cha</h3>
+    <p>Truyện ngắn · Gia đình</p>
+    <button onclick="openContent('Người cha','Một người cha có thể không nói những lời yêu thương, nhưng luôn âm thầm hy sinh tất cả để con mình có một tương lai tốt đẹp hơn.\\n\\nĐây là chương mở đầu của câu chuyện. Hãy tiếp tục theo dõi những phần tiếp theo nhé!')">Đọc truyện</button>
+   </div>
+  </div>
+  <div class="card" data-category="fantasy" data-search="the gioi moi fantasy phieu luu">
+   <div class="poster">🐉</div>
+   <div class="card-info">
+    <span class="tag">FANTASY</span>
+    <h3>Thế giới mới</h3>
+    <p>Truyện dài kỳ · Phiêu lưu</p>
+    <button onclick="openContent('Thế giới mới','Một cánh cổng bí ẩn xuất hiện giữa khu rừng. Phía sau nó là một thế giới chưa từng được con người khám phá...')">Đọc truyện</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeContent()">
+ <div class="modal-box">
+  <span class="close" onclick="closeContent()">✕ Đóng</span>
+  <h2 id="modalTitle"></h2>
+  <p id="modalText"></p>
+ </div>
+</div>
+
+<footer>
+ <strong>✦ VŨ TRỤ KỂ CHUYỆN</strong>
+ <p>Thế giới phim AI và truyện online.</p>
+ © 2026 Vũ Trụ Kể Chuyện. Nội dung thuộc quyền sở hữu của tác giả.
+</footer>
+
+<script>
+function openContent(title,text){
+ document.getElementById('modalTitle').textContent=title;
+ document.getElementById('modalText').textContent=text;
+ document.getElementById('modal').style.display='flex';
+}
+function closeContent(){
+ document.getElementById('modal').style.display='none';
+}
+function showCategory(category,section,button){
+ const grid=document.getElementById(section==='phim'?'movieGrid':'storyGrid');
+ grid.querySelectorAll('.card').forEach(card=>{
+  card.style.display=category==='all'||card.dataset.category===category?'':'none';
+ });
+ button.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+}
+function filterCards(){
+ const term=document.getElementById('search').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ document.querySelectorAll('.card').forEach(card=>{
+  const content=(card.dataset.search+' '+card.innerText).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  card.style.display=content.includes(term)?'':'none';
+ });
+}
+</script>
+</body>
+</html>
